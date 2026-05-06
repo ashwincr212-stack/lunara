@@ -10,8 +10,14 @@ const {
   manualFetchHoroscope,
 } = require("./horoscopeFunction");
 
+const {
+  manualFetchKundli,
+} = require("./kundliFunction");
+
 exports.fetchDailyPanchang = fetchDailyPanchang;
 exports.manualFetchPanchang = manualFetchPanchang;
 
 exports.fetchDailyHoroscope = fetchDailyHoroscope;
 exports.manualFetchHoroscope = manualFetchHoroscope;
+
+exports.manualFetchKundli = manualFetchKundli;

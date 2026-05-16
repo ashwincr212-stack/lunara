@@ -1,0 +1,57 @@
+/* src/pages/PanchangPage.css */
+
+.aw-pp { min-height: 100dvh; }
+
+.aw-pp__body {
+  padding: 4px 16px 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.aw-pp__hero {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 12px;
+}
+
+.aw-pp__hero-right {
+  text-align: right;
+}
+
+.aw-pp__small {
+  font-size: 11px; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;
+}
+
+.aw-pp__big {
+  font-size: 22px; font-weight: 800; color: var(--indigo);
+  margin-top: 4px; line-height: 1.15;
+}
+
+.aw-pp__med {
+  font-size: 16px; font-weight: 700; color: var(--indigo);
+  margin-top: 4px;
+}
+
+.aw-pp__sec-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--text-muted); font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.aw-pp__row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0;
+  border-top: 1px dashed rgba(98, 67, 196, 0.12);
+}
+.aw-pp__row:first-of-type { border-top: none; padding-top: 0; }
+
+.aw-pp__lbl {
+  color: var(--text-muted);
+  font-size: 13px; font-weight: 600;
+}
+
+.aw-pp__val {
+  color: var(--indigo);
+  font-size: 13.5px; font-weight: 700;
+  text-align: right; margin-left: 12px;
+  word-break: break-word;
+}

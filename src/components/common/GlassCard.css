@@ -1,0 +1,35 @@
+/* src/components/common/GlassCard.css */
+
+.aw-glass {
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.aw-glass--glass {
+  background: var(--card-glass);
+}
+
+.aw-glass--cream {
+  background: var(--card-cream);
+}
+
+.aw-glass--gold {
+  background: linear-gradient(135deg, #fff5dc 0%, #f7e3ad 100%);
+  border-color: rgba(214, 166, 74, 0.35);
+}
+
+.aw-glass--clickable {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.aw-glass--clickable:active {
+  transform: scale(0.985);
+  box-shadow: var(--shadow-soft);
+}

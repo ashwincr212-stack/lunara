@@ -1,122 +1,127 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+// src/App.jsx
+import { useState } from "react";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+import AppShell from "./components/layout/AppShell";
+import BottomNav from "./components/layout/BottomNav";
+
+import Splash from "./pages/Splash";
+import Onboarding from "./pages/Onboarding";
+import Home from "./pages/Home";
+import PanchangPage from "./pages/PanchangPage";
+import GoodTimingsPage from "./pages/GoodTimingsPage";
+import HoroscopePage from "./pages/HoroscopePage";
+import KundliPage from "./pages/KundliPage";
+import Settings from "./pages/Settings";
+
+import { loadPrefs, setOnboarded } from "./utils/astroUtils";
+import { getActiveDate } from "./utils/dateUtils";
+
+const STAGE = {
+  SPLASH: "splash",
+  ONBOARDING: "onboarding",
+  APP: "app",
+};
+
+export default function App() {
+  const [prefs, setPrefs] = useState(() => loadPrefs());
+  const [stage, setStage] = useState(() =>
+    prefs.onboarded ? STAGE.APP : STAGE.SPLASH
+  );
+
+  // Active tab + an optional sub-route ("panchang-good" pivots Panchang tab to Good Timings page)
+  const [active, setActive] = useState("home");
+  const [route, setRoute] = useState(null);
+  const date = getActiveDate();
+
+  const handleNavigate = (target) => {
+    if (target === "panchang-good") {
+      setActive("panchang");
+      setRoute("good");
+    } else if (target === "horoscope") {
+      setActive("horoscope");
+      setRoute(null);
+    } else if (target === "kundli") {
+      setActive("kundli");
+      setRoute(null);
+    } else if (target === "panchang") {
+      setActive("panchang");
+      setRoute(null);
+    } else if (target === "home") {
+      setActive("home");
+      setRoute(null);
+    } else if (target === "settings") {
+      setActive("settings");
+      setRoute(null);
+    }
+  };
+
+  const handleTabChange = (tab) => {
+    setActive(tab);
+    setRoute(null);
+  };
+
+  if (stage === STAGE.SPLASH) {
+    return <Splash onContinue={() => setStage(STAGE.ONBOARDING)} />;
+  }
+  if (stage === STAGE.ONBOARDING) {
+    return (
+      <Onboarding
+        onDone={(picked) => {
+          setPrefs((p) => ({ ...p, ...picked, onboarded: true }));
+          setStage(STAGE.APP);
+        }}
+      />
+    );
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+    <AppShell withNav>
+      {active === "home" && (
+        <Home prefs={prefs} date={date} onNavigate={handleNavigate} />
+      )}
+
+      {active === "panchang" && route !== "good" && (
+        <PanchangPage prefs={prefs} date={date} />
+      )}
+      {active === "panchang" && route === "good" && (
+        <GoodTimingsPage prefs={prefs} date={date} />
+      )}
+
+      {active === "horoscope" && (
+        <HoroscopePage
+          prefs={prefs}
+          date={date}
+          onPrefsChange={setPrefs}
+        />
+      )}
+
+      {active === "kundli" && (
+        <KundliPage prefs={prefs} onPrefsChange={setPrefs} />
+      )}
+
+      {active === "settings" && (
+        <Settings
+          prefs={prefs}
+          onPrefsChange={setPrefs}
+          onResetOnboarding={() => {
+            setOnboarded(false);
+            setPrefs((p) => ({ ...p, onboarded: false }));
+            setStage(STAGE.SPLASH);
+            setActive("home");
+            setRoute(null);
+          }}
+        />
+      )}
+
+      {/* In-tab pivot to Good Timings */}
+      {active === "panchang" && route === "good" && (
+        <button className="aw-app__back" onClick={() => setRoute(null)}>
+          ← Back to Panchang
         </button>
-      </section>
+      )}
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <BottomNav active={active} onChange={handleTabChange} />
+    </AppShell>
+  );
 }
-
-export default App

@@ -1,0 +1,65 @@
+/* src/components/layout/Header.css */
+
+.aw-header {
+  padding: calc(var(--safe-top) + 14px) 16px 12px 16px;
+}
+
+.aw-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.aw-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aw-header__logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--indigo) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(98, 67, 196, 0.35);
+  color: #fff;
+}
+
+.aw-header__title {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  font-size: 19px;
+  color: var(--indigo);
+  line-height: 1.1;
+}
+
+.aw-header__subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.aw-header__chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.aw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--card-border);
+  color: var(--indigo);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+}

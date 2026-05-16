@@ -1,0 +1,153 @@
+/* src/pages/HoroscopePage.css */
+
+.aw-hp { min-height: 100dvh; }
+
+.aw-hp__body {
+  padding: 4px 16px 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* Zodiac horizontal strip */
+.aw-hp__zstrip {
+  display: flex; gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px;
+  scrollbar-width: none;
+}
+.aw-hp__zstrip::-webkit-scrollbar { display: none; }
+
+.aw-hp__zbtn {
+  flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 2px;
+  min-width: 64px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--card-border);
+  font-weight: 600;
+  color: var(--indigo);
+  transition: all 0.15s ease;
+}
+.aw-hp__zbtn.is-on {
+  background: linear-gradient(135deg, var(--violet) 0%, var(--indigo) 100%);
+  color: white; border-color: var(--violet);
+  box-shadow: 0 6px 14px rgba(98,67,196,0.35);
+}
+.aw-hp__zglyph { font-size: 22px; line-height: 1; }
+.aw-hp__zname { font-size: 10.5px; }
+
+/* Language strip */
+.aw-hp__lang {
+  display: flex; gap: 6px;
+  flex-wrap: wrap;
+}
+.aw-hp__langbtn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--card-border);
+  font-size: 12px; font-weight: 600;
+  color: var(--indigo);
+}
+.aw-hp__langbtn.is-on {
+  background: linear-gradient(135deg, #fff5dc, #f4d98a);
+  color: #6e4f0e; border-color: rgba(214,166,74,0.5);
+}
+
+/* Top hero */
+.aw-hp__top {
+  display: flex; align-items: center; gap: 12px;
+}
+.aw-hp__signbig {
+  width: 56px; height: 56px; border-radius: 18px;
+  background: linear-gradient(135deg, var(--violet), var(--indigo));
+  color: white; font-size: 28px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(98,67,196,0.35);
+}
+.aw-hp__signname {
+  font-size: 20px; font-weight: 800; color: var(--indigo);
+}
+.aw-hp__signsub {
+  font-size: 11px; color: #6e4f0e;
+  text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700;
+}
+.aw-hp__totalwrap { text-align: right; line-height: 1; }
+.aw-hp__total {
+  font-size: 30px; font-weight: 900; color: var(--indigo);
+}
+.aw-hp__totalbl {
+  font-size: 11px; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700;
+}
+
+.aw-hp__lucky {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  margin-top: 12px;
+}
+.aw-hp__lcolor {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--card-border);
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: var(--indigo);
+}
+.aw-hp__lswatch {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.aw-hp__sectitle {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--text-muted); font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.aw-hp__msg {
+  margin: 0;
+  font-size: 14px; line-height: 1.55; color: var(--text-main);
+  white-space: pre-wrap;
+}
+
+/* Category rows */
+.aw-hp__catrow {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px dashed rgba(98,67,196,0.12);
+}
+.aw-hp__catrow:first-of-type { border-top: none; padding-top: 0; }
+
+.aw-hp__catlbl {
+  color: var(--text-muted);
+  font-size: 13px; font-weight: 600;
+  flex-shrink: 0; width: 100px;
+}
+
+.aw-hp__bar {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  background: rgba(98,67,196,0.10);
+  border-radius: 999px;
+  overflow: visible;
+}
+.aw-hp__bar-fill {
+  position: absolute; inset: 0;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--violet));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.aw-hp__bar-num {
+  position: absolute; right: -36px; top: 50%; transform: translateY(-50%);
+  font-size: 12px; font-weight: 700; color: var(--indigo);
+  width: 30px; text-align: right;
+}
+
+.aw-hp__cattext {
+  flex: 1;
+  font-size: 13px; font-weight: 600; color: var(--indigo);
+  text-align: right;
+}

@@ -1,0 +1,46 @@
+/* src/components/common/StatusBadge.css */
+
+.aw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.aw-badge--sm { padding: 2px 8px; font-size: 11px; }
+
+.aw-badge--auspicious {
+  background: linear-gradient(135deg, #fff2c2, #f7d97a);
+  color: #6e4f0e;
+  border-color: rgba(214, 166, 74, 0.5);
+}
+
+.aw-badge--good {
+  background: #e6effd;
+  color: #2a4ea3;
+  border-color: rgba(60, 100, 200, 0.25);
+}
+
+.aw-badge--avoid {
+  background: #fde2e2;
+  color: #a13030;
+  border-color: rgba(200, 77, 77, 0.4);
+}
+
+.aw-badge--neutral {
+  background: #efeaff;
+  color: var(--violet-deep);
+  border-color: rgba(98, 67, 196, 0.2);
+}
+
+.aw-badge--gold {
+  background: linear-gradient(135deg, #f7e3ad, #d6a64a);
+  color: #4a3608;
+  border-color: rgba(214, 166, 74, 0.6);
+}

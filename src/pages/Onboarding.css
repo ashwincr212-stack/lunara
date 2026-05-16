@@ -1,0 +1,90 @@
+/* src/pages/Onboarding.css */
+
+.aw-onb {
+  min-height: 100dvh;
+  background: var(--bg-grad);
+  overflow-y: auto;
+}
+
+.aw-onb__inner {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + 24px) 20px calc(var(--safe-bottom) + 32px);
+}
+
+.aw-onb__header { margin-bottom: 22px; }
+
+.aw-onb__title {
+  font-size: 24px; font-weight: 800; color: var(--indigo);
+  letter-spacing: 0.2px;
+}
+
+.aw-onb__sub {
+  margin-top: 4px; color: var(--text-muted); font-size: 14px;
+}
+
+.aw-onb__section { margin-bottom: 20px; }
+
+.aw-onb__h3 {
+  margin: 0 0 10px;
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px;
+  color: var(--text-muted); font-weight: 700;
+}
+
+.aw-onb__grid { display: grid; gap: 8px; }
+.aw-onb__grid--2 { grid-template-columns: 1fr 1fr; }
+.aw-onb__grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.aw-onb__chip {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--card-border);
+  font-weight: 600;
+  color: var(--indigo);
+  text-align: center;
+  transition: all 0.15s ease;
+}
+.aw-onb__chip.is-on {
+  background: linear-gradient(135deg, var(--violet) 0%, var(--indigo) 100%);
+  color: white; border-color: var(--violet);
+  box-shadow: 0 6px 16px rgba(98,67,196,0.35);
+}
+
+.aw-onb__zgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.aw-onb__zchip {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 4px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--card-border);
+  color: var(--indigo);
+  font-size: 11px; font-weight: 600;
+  transition: all 0.15s ease;
+}
+.aw-onb__glyph { font-size: 22px; line-height: 1; }
+.aw-onb__zlabel { font-size: 10.5px; }
+.aw-onb__zchip.is-on {
+  background: linear-gradient(135deg, #fff5dc, #f4d98a);
+  color: #6e4f0e;
+  border-color: rgba(214,166,74,0.5);
+  box-shadow: 0 6px 14px rgba(214,166,74,0.3);
+}
+
+.aw-onb__cta {
+  margin-top: 8px;
+  width: 100%;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--indigo) 100%);
+  color: white; font-weight: 700; font-size: 15px;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(75, 45, 176, 0.35);
+  transition: transform 0.15s ease;
+}
+.aw-onb__cta:active { transform: scale(0.985); }

@@ -230,3 +230,139 @@ export function displayTimeRange(value, fallback = "—") {
 
   return displayAstroValue(value, fallback);
 }
+
+/* ---------------- Live countdown / timing helpers ---------------- */
+
+// Parse a window start/end value into a Date set to today.
+// Handles: "HH:MM", "h:mm AM/PM", full date strings, Firestore Timestamp objects.
+export function parseTimingDate(value) {
+  if (!value) return null;
+  if (value instanceof Date) return value;
+  if (typeof value === "object" && value.seconds != null) {
+    return new Date(value.seconds * 1000);
+  }
+  if (typeof value === "string") {
+    const mins = timeStringToMinutes(value);
+    if (mins !== null) {
+      const d = new Date();
+      d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
+      return d;
+    }
+    const parsed = new Date(value);
+    if (!isNaN(parsed.getTime())) return parsed;
+  }
+  return null;
+}
+
+// ms remaining until window ends (handles overnight wrap).
+export function getCountdownToEnd(win) {
+  if (!win) return null;
+  const endM = timeStringToMinutes(win.end);
+  if (endM !== null) {
+    const now = new Date();
+    const end = new Date();
+    end.setHours(Math.floor(endM / 60), endM % 60, 0, 0);
+    if (end.getTime() <= now.getTime()) end.setDate(end.getDate() + 1);
+    return end.getTime() - now.getTime();
+  }
+  const endD = parseTimingDate(win.end);
+  return endD ? endD.getTime() - Date.now() : null;
+}
+
+// ms until window starts.
+export function getCountdownToStart(win) {
+  if (!win) return null;
+  const startM = timeStringToMinutes(win.start);
+  if (startM !== null) {
+    const now = new Date();
+    const start = new Date();
+    start.setHours(Math.floor(startM / 60), startM % 60, 0, 0);
+    if (start.getTime() <= now.getTime()) start.setDate(start.getDate() + 1);
+    return start.getTime() - now.getTime();
+  }
+  const startD = parseTimingDate(win.start);
+  return startD ? startD.getTime() - Date.now() : null;
+}
+
+// Format ms into "1h 24m 10s", "24m 10s", "10s".
+export function formatCountdown(ms) {
+  if (ms == null || ms <= 0) return "0s";
+  const totalSec = Math.floor(ms / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  if (h > 0) return `${h}h ${m}m ${s}s`;
+  if (m > 0) return `${m}m ${s}s`;
+  return `${s}s`;
+}
+
+// Short advice line for a window.
+export function getWindowStatusText(win) {
+  if (!win) return "";
+  if (win.isAvoid) return "Avoid major new beginnings";
+  if (win.isAuspicious) return "Good time for important starts";
+  return "Fine for regular work";
+}
+
+// "7:20 AM – 8:55 AM" — works with time strings, full date strings, or Timestamps.
+function _fmtTimeValue(value) {
+  if (!value) return "—";
+  if (typeof value === "string") {
+    const mins = timeStringToMinutes(value);
+    if (mins !== null) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      const ampm = h >= 12 ? "PM" : "AM";
+      const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
+      return `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
+    }
+    const d = new Date(value);
+    if (!isNaN(d.getTime())) {
+      return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+    }
+    return value;
+  }
+  if (typeof value === "object") {
+    if (value instanceof Date) {
+      return value.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+    }
+    if (value.seconds != null) {
+      return new Date(value.seconds * 1000).toLocaleTimeString("en-US", {
+        hour: "numeric", minute: "2-digit", hour12: true,
+      });
+    }
+  }
+  return "—";
+}
+
+export function formatWindowTimeRange(win) {
+  if (!win) return "—";
+  return `${_fmtTimeValue(win.start)} – ${_fmtTimeValue(win.end)}`;
+}
+
+// Progress ratio (0–1) of elapsed time within window.
+export function getWindowProgress(win) {
+  if (!win) return 0;
+  const startM = timeStringToMinutes(win.start);
+  const endM = timeStringToMinutes(win.end);
+  if (startM !== null && endM !== null) {
+    const now = nowMinutes();
+    if (endM < startM) {
+      // Overnight window
+      const total = 24 * 60 - startM + endM;
+      const elapsed = now >= startM ? now - startM : 24 * 60 - startM + now;
+      return Math.max(0, Math.min(1, total > 0 ? elapsed / total : 0));
+    }
+    const total = endM - startM;
+    if (total <= 0) return 0;
+    return Math.max(0, Math.min(1, (now - startM) / total));
+  }
+  // Fallback to Date-based
+  const startD = parseTimingDate(win.start);
+  const endD = parseTimingDate(win.end);
+  if (!startD || !endD) return 0;
+  const now = Date.now();
+  const total = endD.getTime() - startD.getTime();
+  if (total <= 0) return 0;
+  return Math.max(0, Math.min(1, (now - startD.getTime()) / total));
+}

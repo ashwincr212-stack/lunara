@@ -4,24 +4,20 @@ import { MapPin, Globe2, Calendar } from "lucide-react";
 import { prettyDate } from "../../utils/dateUtils";
 import { languageLabel } from "../../utils/astroUtils";
 
-export default function Header({ title = "Astro World", city, lang, date, subtitle }) {
+export default function Header({ title = "Lunara", city, lang, date, subtitle }) {
   return (
     <header className="aw-header">
       <div className="aw-header__top">
         <div className="aw-header__brand">
           <div className="aw-header__logo" aria-hidden="true">
+            {/* Crescent + star — premium celestial logo */}
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-              <circle cx="12" cy="12" r="3.2" fill="#fff" />
-              <g stroke="#fff" strokeWidth="1.5" strokeLinecap="round">
-                <line x1="12" y1="2.5" x2="12" y2="5.5" />
-                <line x1="12" y1="18.5" x2="12" y2="21.5" />
-                <line x1="2.5" y1="12" x2="5.5" y2="12" />
-                <line x1="18.5" y1="12" x2="21.5" y2="12" />
-                <line x1="5" y1="5" x2="7.2" y2="7.2" />
-                <line x1="16.8" y1="16.8" x2="19" y2="19" />
-                <line x1="5" y1="19" x2="7.2" y2="16.8" />
-                <line x1="16.8" y1="7.2" x2="19" y2="5" />
-              </g>
+              <path
+                d="M20.5 13.5A8.5 8.5 0 0 1 10.5 3.5a8.5 8.5 0 1 0 10 10Z"
+                fill="#fff" opacity="0.9"
+              />
+              <circle cx="17" cy="6" r="1.1" fill="#fde68a" />
+              <circle cx="19.5" cy="9" r="0.7" fill="#fde68a" opacity="0.75" />
             </svg>
           </div>
           <div>
@@ -34,17 +30,17 @@ export default function Header({ title = "Astro World", city, lang, date, subtit
       <div className="aw-header__chips">
         {city && (
           <span className="aw-chip">
-            <MapPin size={13} /> {city}
+            <MapPin size={12} /> {city}
           </span>
         )}
         {lang && (
           <span className="aw-chip">
-            <Globe2 size={13} /> {languageLabel(lang)}
+            <Globe2 size={12} /> {languageLabel(lang)}
           </span>
         )}
         {date && (
-          <span className="aw-chip">
-            <Calendar size={13} /> {prettyDate(date)}
+          <span className="aw-chip aw-chip--date">
+            <Calendar size={12} /> {prettyDate(date)}
           </span>
         )}
       </div>

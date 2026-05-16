@@ -3,7 +3,7 @@ import "./GoodTimingsPage.css";
 import Header from "../components/layout/Header";
 import LoadingState from "../components/common/LoadingState";
 import EmptyState from "../components/common/EmptyState";
-import BestTimeCard from "../components/cards/BestTimeCard";
+import LiveMuhuratCard from "../components/cards/LiveMuhuratCard";
 import TimingListCard from "../components/cards/TimingListCard";
 import { getPanchangAdvanced } from "../services/astroDataService";
 import { Sparkles, AlertTriangle, Sun, Moon } from "lucide-react";
@@ -31,7 +31,7 @@ export default function GoodTimingsPage({ prefs, date }) {
 
         {!loading && advanced && (
           <>
-            <BestTimeCard advanced={advanced} />
+            <LiveMuhuratCard advanced={advanced} />
 
             <TimingListCard
               title="Best Windows"

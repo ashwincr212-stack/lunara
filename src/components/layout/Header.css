@@ -18,30 +18,45 @@
 }
 
 .aw-header__logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--violet) 0%, var(--indigo) 100%);
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #6243c4 0%, #2e2278 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px rgba(98, 67, 196, 0.35);
-  color: #fff;
+  box-shadow: 0 4px 16px rgba(74, 45, 176, 0.40), 0 0 0 1px rgba(255,255,255,0.12) inset;
+  position: relative;
+  overflow: hidden;
+}
+
+.aw-header__logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  border-radius: inherit;
 }
 
 .aw-header__title {
   font-weight: 800;
-  letter-spacing: 0.2px;
-  font-size: 19px;
+  letter-spacing: 0.3px;
+  font-size: 20px;
   color: var(--indigo);
   line-height: 1.1;
+  /* Soft gradient text */
+  background: linear-gradient(135deg, #2e2278 0%, #6243c4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .aw-header__subtitle {
   font-size: 11px;
   color: var(--text-muted);
   font-weight: 500;
-  margin-top: 2px;
+  margin-top: 1px;
+  -webkit-text-fill-color: var(--text-muted);
 }
 
 .aw-header__chips {
@@ -54,12 +69,19 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid var(--card-border);
   color: var(--indigo);
   padding: 5px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   box-shadow: var(--shadow-soft);
+  white-space: nowrap;
+}
+
+.aw-chip--date {
+  background: linear-gradient(135deg, #fff8e8 0%, #fef3c4 100%);
+  border-color: rgba(214, 166, 74, 0.3);
+  color: #6e4f0e;
 }

@@ -3,9 +3,8 @@ import "./Home.css";
 import Header from "../components/layout/Header";
 import GlassCard from "../components/common/GlassCard";
 import LoadingState from "../components/common/LoadingState";
-import EmptyState from "../components/common/EmptyState";
-import LiveMuhuratCard from "../components/cards/LiveMuhuratCard";
-import PanchangQuickGrid from "../components/cards/PanchangQuickGrid";
+import DailyLiveTimingsCard from "../components/cards/DailyLiveTimingsCard";
+import TodayPanchangStrip from "../components/cards/TodayPanchangStrip";
 import HoroscopePreviewCard from "../components/cards/HoroscopePreviewCard";
 import KundliPreviewCard from "../components/cards/KundliPreviewCard";
 import TimingListCard from "../components/cards/TimingListCard";
@@ -28,7 +27,8 @@ export default function Home({ prefs, date, onNavigate }) {
   const safe = data || { panchang: null, advanced: null, horoscope: null, kundli: null };
   const { panchang, advanced, horoscope, kundli } = safe;
 
-  const bestTop3 = (advanced?.bestWindows || []).slice(0, 3);
+  // Show top 2 best on Home, top 2 avoid
+  const bestTop2  = (advanced?.bestWindows  || []).slice(0, 2);
   const avoidTop2 = (advanced?.avoidWindows || []).slice(0, 2);
 
   return (
@@ -44,36 +44,37 @@ export default function Home({ prefs, date, onNavigate }) {
       <div className="aw-home__body">
         {loading ? (
           <>
-            <LoadingState height={160} />
-            <LoadingState height={110} />
+            <LoadingState height={140} />
+            <LoadingState height={100} />
             <LoadingState />
           </>
         ) : (
           <>
-            {/* Hero: live muhurat countdown */}
-            {advanced ? (
-              <LiveMuhuratCard advanced={advanced} onOpen={() => onNavigate("panchang-good")} />
-            ) : (
-              <EmptyState
-                title="Muhurat data unavailable"
-                message="Choghadiya for this day hasn't loaded yet."
-              />
-            )}
+            {/* 1. Daily live timings: Good Time, Rahu Kalam, Yamagandam */}
+            <DailyLiveTimingsCard
+              advanced={advanced}
+              panchang={panchang}
+              onOpen={() => onNavigate("panchang-good")}
+            />
 
-            {/* Panchang strip */}
-            <PanchangQuickGrid panchang={panchang} festivals={panchang?.festivals} />
+            {/* 2. Compact Panchang strip */}
+            <TodayPanchangStrip
+              panchang={panchang}
+              festivals={panchang?.festivals}
+            />
 
-            {/* Good timings */}
+            {/* 3. Good timings — top 2 with view all */}
             <TimingListCard
               title="Good Timings Today"
-              windows={bestTop3}
+              windows={bestTop2}
               emptyText="No best windows recorded"
               onOpen={() => onNavigate("panchang-good")}
               accent="gold"
-              iconLeft={<Sparkles size={15} color="#d6a64a" />}
+              iconLeft={<Sparkles size={14} color="#d6a64a" />}
+              showViewAll
             />
 
-            {/* Avoid windows */}
+            {/* 4. Times to avoid — top 2 */}
             {avoidTop2.length > 0 && (
               <TimingListCard
                 title="Times to Avoid"
@@ -81,18 +82,19 @@ export default function Home({ prefs, date, onNavigate }) {
                 emptyText=""
                 onOpen={() => onNavigate("panchang-good")}
                 accent="red"
-                iconLeft={<AlertTriangle size={15} color="#c84d4d" />}
+                iconLeft={<AlertTriangle size={14} color="#c84d4d" />}
+                showViewAll
               />
             )}
 
-            {/* Horoscope preview */}
+            {/* 5. Horoscope preview */}
             <HoroscopePreviewCard
               horoscope={horoscope}
               zodiacId={prefs.zodiac}
               onOpen={() => onNavigate("horoscope")}
             />
 
-            {/* Kundli preview */}
+            {/* 6. Kundli preview */}
             <KundliPreviewCard kundli={kundli} onOpen={() => onNavigate("kundli")} />
 
             <GlassCard variant="cream" className="aw-home__about">

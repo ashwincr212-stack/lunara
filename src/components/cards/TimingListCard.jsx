@@ -1,6 +1,7 @@
 // src/components/cards/TimingListCard.jsx
 import GlassCard from "../common/GlassCard";
 import StatusBadge from "../common/StatusBadge";
+import { ChevronRight } from "lucide-react";
 import { categoryColor, nz, formatWindowTimeRange } from "../../utils/astroUtils";
 
 export default function TimingListCard({
@@ -11,6 +12,7 @@ export default function TimingListCard({
   variant = "glass",
   iconLeft,
   accent = "violet", // violet | gold | red
+  showViewAll = false,
 }) {
   return (
     <GlassCard variant={variant} onClick={onOpen}>
@@ -19,7 +21,14 @@ export default function TimingListCard({
           {iconLeft}
           <span>{title}</span>
         </div>
-        <span className={`aw-tlist__count aw-tlist__count--${accent}`}>{windows.length}</span>
+        <div className="aw-tlist__right">
+          <span className={`aw-tlist__count aw-tlist__count--${accent}`}>{windows.length}</span>
+          {showViewAll && onOpen && (
+            <span className="aw-tlist__viewall">
+              View all <ChevronRight size={11} strokeWidth={2.5} />
+            </span>
+          )}
+        </div>
       </div>
 
       {windows.length === 0 ? (
@@ -43,42 +52,50 @@ export default function TimingListCard({
       <style>{`
         .aw-tlist__head {
           display: flex; align-items: center; justify-content: space-between;
-          margin-bottom: 12px;
+          margin-bottom: 10px;
         }
         .aw-tlist__title {
-          display: inline-flex; align-items: center; gap: 8px;
+          display: inline-flex; align-items: center; gap: 7px;
           font-weight: 800; color: var(--indigo); font-size: 14px;
           letter-spacing: 0.1px;
         }
+        .aw-tlist__right {
+          display: flex; align-items: center; gap: 8px;
+        }
         .aw-tlist__count {
           font-size: 11px; font-weight: 700;
-          padding: 3px 10px; border-radius: 999px;
-          min-width: 24px; text-align: center;
+          padding: 2px 9px; border-radius: 999px;
+          min-width: 22px; text-align: center;
         }
         .aw-tlist__count--violet { background: #efeaff; color: var(--violet-deep); }
         .aw-tlist__count--gold   { background: #fff2c2; color: #6e4f0e; }
         .aw-tlist__count--red    { background: #fde2e2; color: #a13030; }
 
+        .aw-tlist__viewall {
+          display: inline-flex; align-items: center; gap: 2px;
+          font-size: 11px; font-weight: 700; color: var(--violet-deep);
+          opacity: 0.85;
+        }
+
         .aw-tlist__empty {
-          color: var(--text-muted); font-size: 13px; padding: 4px 0;
+          color: var(--text-muted); font-size: 13px; padding: 2px 0;
         }
         .aw-tlist__items {
           list-style: none; padding: 0; margin: 0;
-          display: flex; flex-direction: column; gap: 7px;
+          display: flex; flex-direction: column; gap: 6px;
         }
         .aw-tlist__item {
           display: flex; justify-content: space-between; align-items: center;
-          gap: 10px; padding: 10px 13px;
+          gap: 10px; padding: 9px 12px;
           background: rgba(255,255,255,0.68);
           border: 1px solid var(--card-border);
-          border-radius: 13px;
-          transition: background 0.12s ease;
+          border-radius: 12px;
         }
         .aw-tlist__muhurat {
-          font-weight: 700; color: var(--indigo); font-size: 14px;
+          font-weight: 700; color: var(--indigo); font-size: 13.5px;
         }
         .aw-tlist__time {
-          font-size: 12px; color: var(--text-muted); margin-top: 2px;
+          font-size: 11.5px; color: var(--text-muted); margin-top: 2px;
           font-weight: 500; letter-spacing: 0.1px;
         }
       `}</style>

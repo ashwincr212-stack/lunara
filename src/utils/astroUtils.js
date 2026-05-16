@@ -304,8 +304,119 @@ export function getWindowStatusText(win) {
   return "Fine for regular work";
 }
 
-// "7:20 AM – 8:55 AM" — works with time strings, full date strings, or Timestamps.
+export function formatWindowTimeRange(win) {
+  if (!win) return "—";
+  return `${_fmtTimeValue(win.start)} – ${_fmtTimeValue(win.end)}`;
+}
+
+/* ---------------- Timing-range helpers (for Rahu Kalam, Yamagandam, etc.) ---------------- */
+
+// Parse various formats into { startM, endM } in minutes-since-midnight.
+// Handles: "08:55 AM to 10:31 AM", "08:55 AM – 10:31 AM", "08:55 AM - 10:31 AM",
+//          objects with start/end, full JS date strings, Firestore Timestamps.
+export function parseTimeRangeToMinutes(value) {
+  if (!value) return null;
+
+  if (typeof value === "string") {
+    // Range string: "08:55 AM to 10:31 AM" | "08:55 AM - 10:31 AM" | "08:55 AM – 10:31 AM"
+    const rangeMatch = value.match(/^(.+?)\s+(?:to|[-–])\s+(.+)$/i);
+    if (rangeMatch) {
+      const startM = timeStringToMinutes(rangeMatch[1].trim());
+      const endM   = timeStringToMinutes(rangeMatch[2].trim());
+      if (startM !== null && endM !== null) return { startM, endM };
+    }
+    // Try a single time value
+    const m = timeStringToMinutes(value);
+    if (m !== null) return { startM: m, endM: m };
+    // Try full date string
+    const d = new Date(value);
+    if (!isNaN(d.getTime())) {
+      const mins = d.getHours() * 60 + d.getMinutes();
+      return { startM: mins, endM: mins };
+    }
+    return null;
+  }
+
+  if (typeof value === "object") {
+    if (value instanceof Date) {
+      const m = value.getHours() * 60 + value.getMinutes();
+      return { startM: m, endM: m };
+    }
+    if (value.seconds != null) {
+      const d = new Date(value.seconds * 1000);
+      const m = d.getHours() * 60 + d.getMinutes();
+      return { startM: m, endM: m };
+    }
+    // Plain object: look for start/end keys
+    const rawStart = value.start || value.startTime || value.from;
+    const rawEnd   = value.end   || value.endTime   || value.to;
+    if (rawStart || rawEnd) {
+      const startM = rawStart ? timeStringToMinutes(String(rawStart)) : null;
+      const endM   = rawEnd   ? timeStringToMinutes(String(rawEnd))   : null;
+      if (startM !== null && endM !== null) return { startM, endM };
+      if (startM !== null) return { startM, endM: startM };
+      if (endM   !== null) return { startM: endM, endM };
+    }
+  }
+  return null;
+}
+
+// "active" | "upcoming" | "over"
+export function getTimingStatus(startM, endM) {
+  const now = nowMinutes();
+  if (now >= startM && now < endM) return "active";
+  if (now < startM) return "upcoming";
+  return "over";
+}
+
+// Human-readable status label for a timing range.
+// "Active now" | "Starts in 2h 10m" | "Over for today"
+export function getTimingStatusLabel(startM, endM) {
+  const status = getTimingStatus(startM, endM);
+  if (status === "active") return "Active now";
+  if (status === "over")   return "Over for today";
+  const msLeft = (startM - nowMinutes()) * 60 * 1000;
+  return `Starts in ${formatCompactCountdown(msLeft)}`;
+}
+
+// Compact countdown with no seconds: "42m" | "2h 10m" | "1h"
+export function formatCompactCountdown(ms) {
+  if (ms == null || ms <= 0) return "0m";
+  const totalMin = Math.ceil(ms / 60000);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h > 0 && m > 0) return `${h}h ${m}m`;
+  if (h > 0) return `${h}h`;
+  return `${m}m`;
+}
+
+// Format any timing value as "7:20 AM – 8:55 AM".
+export function formatTimingRange(value) {
+  if (!value) return "—";
+  const range = parseTimeRangeToMinutes(value);
+  if (range && range.startM !== range.endM) {
+    return `${_fmtTimeValue(range.startM)} – ${_fmtTimeValue(range.endM)}`;
+  }
+  // Fallback: use existing helpers
+  if (typeof value === "string") {
+    // Try to render the raw string nicely if it already contains " to "
+    const m = value.match(/^(.+?)\s+(?:to|[-–])\s+(.+)$/i);
+    if (m) return `${_fmtTimeValue(m[1].trim())} – ${_fmtTimeValue(m[2].trim())}`;
+    return value;
+  }
+  return formatWindowTimeRange(value);
+}
+
+// Internal: format minutes-since-midnight as "7:20 AM"
 function _fmtTimeValue(value) {
+  // Accept both a number (minutes) and a string/object
+  if (typeof value === "number") {
+    const h = Math.floor(value / 60);
+    const m = value % 60;
+    const ampm = h >= 12 ? "PM" : "AM";
+    const h12  = h === 0 ? 12 : h > 12 ? h - 12 : h;
+    return `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
+  }
   if (!value) return "—";
   if (typeof value === "string") {
     const mins = timeStringToMinutes(value);
@@ -313,7 +424,7 @@ function _fmtTimeValue(value) {
       const h = Math.floor(mins / 60);
       const m = mins % 60;
       const ampm = h >= 12 ? "PM" : "AM";
-      const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
+      const h12  = h === 0 ? 12 : h > 12 ? h - 12 : h;
       return `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
     }
     const d = new Date(value);
@@ -333,11 +444,6 @@ function _fmtTimeValue(value) {
     }
   }
   return "—";
-}
-
-export function formatWindowTimeRange(win) {
-  if (!win) return "—";
-  return `${_fmtTimeValue(win.start)} – ${_fmtTimeValue(win.end)}`;
 }
 
 // Progress ratio (0–1) of elapsed time within window.

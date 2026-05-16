@@ -7,40 +7,42 @@
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.2px;
   border: 1px solid transparent;
   white-space: nowrap;
 }
 
-.aw-badge--sm { padding: 2px 8px; font-size: 11px; }
+.aw-badge--sm { padding: 2px 8px; font-size: 10.5px; }
 
 .aw-badge--auspicious {
-  background: linear-gradient(135deg, #fff2c2, #f7d97a);
-  color: #6e4f0e;
-  border-color: rgba(214, 166, 74, 0.5);
+  background: linear-gradient(135deg, #fff5cc 0%, #f5d06a 100%);
+  color: #5c3d08;
+  border-color: rgba(214, 166, 74, 0.55);
+  box-shadow: 0 1px 6px rgba(214, 166, 74, 0.20);
 }
 
 .aw-badge--good {
-  background: #e6effd;
-  color: #2a4ea3;
-  border-color: rgba(60, 100, 200, 0.25);
+  background: linear-gradient(135deg, #e8f0ff 0%, #cddcff 100%);
+  color: #1e3a8a;
+  border-color: rgba(59, 100, 220, 0.30);
 }
 
 .aw-badge--avoid {
-  background: #fde2e2;
-  color: #a13030;
-  border-color: rgba(200, 77, 77, 0.4);
+  background: linear-gradient(135deg, #ffe2e2 0%, #ffc5c5 100%);
+  color: #8b1a1a;
+  border-color: rgba(200, 77, 77, 0.40);
 }
 
 .aw-badge--neutral {
-  background: #efeaff;
+  background: linear-gradient(135deg, #efeaff 0%, #ddd3ff 100%);
   color: var(--violet-deep);
-  border-color: rgba(98, 67, 196, 0.2);
+  border-color: rgba(98, 67, 196, 0.25);
 }
 
 .aw-badge--gold {
-  background: linear-gradient(135deg, #f7e3ad, #d6a64a);
-  color: #4a3608;
-  border-color: rgba(214, 166, 74, 0.6);
+  background: linear-gradient(135deg, #f7e3ad 0%, #d6a64a 100%);
+  color: #3d2800;
+  border-color: rgba(214, 166, 74, 0.65);
+  box-shadow: 0 1px 8px rgba(214, 166, 74, 0.25);
 }

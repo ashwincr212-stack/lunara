@@ -62,25 +62,36 @@ function Styles() {
   return (
     <style>{`
       .aw-kpv__icon {
-        width: 36px; height: 36px; border-radius: 10px;
-        background: linear-gradient(135deg, #fff5dc, #f4d98a);
-        color: #7a5512;
+        width: 40px; height: 40px; border-radius: 12px;
+        background: linear-gradient(135deg, #fde68a 0%, #d97706 100%);
+        color: #3d2200;
         display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 3px 12px rgba(217,119,6,0.32);
+        flex-shrink: 0;
       }
       .aw-kpv__grid {
         display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
       }
       .aw-kpv__item {
-        background: rgba(255,255,255,0.6);
-        border: 1px solid var(--card-border);
-        padding: 8px 10px; border-radius: 12px;
+        background: rgba(255,255,255,0.72);
+        border: 1px solid rgba(98,67,196,0.14);
+        padding: 9px 11px; border-radius: 13px;
+        position: relative; overflow: hidden;
+      }
+      .aw-kpv__item::before {
+        content: "";
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 3px;
+        border-radius: 13px 0 0 13px;
+        background: linear-gradient(to bottom, #d6a64a, #7a4fd9);
       }
       .aw-kpv__lbl {
-        font-size: 10px; color: var(--text-muted);
-        text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700;
+        font-size: 9.5px; color: var(--text-muted);
+        text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;
       }
       .aw-kpv__val {
-        font-size: 13px; font-weight: 700; color: var(--indigo); margin-top: 2px;
+        font-size: 13px; font-weight: 800; color: var(--indigo); margin-top: 2px;
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       }
     `}</style>

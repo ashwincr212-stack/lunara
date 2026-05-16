@@ -2,11 +2,11 @@
 
 .aw-glass {
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: 15px 16px;
   border: 1px solid var(--card-border);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   position: relative;
   overflow: hidden;
 }
@@ -17,11 +17,14 @@
 
 .aw-glass--cream {
   background: var(--card-cream);
+  /* Subtle warm glow on the cream cards */
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(214, 166, 74, 0.10);
 }
 
 .aw-glass--gold {
   background: linear-gradient(135deg, #fff5dc 0%, #f7e3ad 100%);
-  border-color: rgba(214, 166, 74, 0.35);
+  border-color: rgba(214, 166, 74, 0.40);
+  box-shadow: var(--shadow-gold);
 }
 
 .aw-glass--clickable {
@@ -30,6 +33,6 @@
 }
 
 .aw-glass--clickable:active {
-  transform: scale(0.985);
+  transform: scale(0.983);
   box-shadow: var(--shadow-soft);
 }

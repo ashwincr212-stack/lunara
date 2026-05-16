@@ -1,64 +1,74 @@
 /* src/components/layout/Header.css */
 
 .aw-header {
-  padding: calc(var(--safe-top) + 14px) 16px 12px 16px;
+  padding: calc(var(--safe-top) + 16px) 16px 14px 16px;
 }
 
 .aw-header__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 11px;
 }
 
 .aw-header__brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
+/* Premium logo capsule with pulsing glow */
 .aw-header__logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #6243c4 0%, #2e2278 100%);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7243d4 0%, #2e2278 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 16px rgba(74, 45, 176, 0.40), 0 0 0 1px rgba(255,255,255,0.12) inset;
+  box-shadow:
+    0 4px 20px rgba(74, 45, 176, 0.50),
+    0 0 0 1.5px rgba(255, 255, 255, 0.16) inset;
   position: relative;
   overflow: hidden;
+  animation: aw-logo-glow 3.5s ease-in-out infinite;
 }
 
 .aw-header__logo::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.20) 0%, transparent 55%);
   border-radius: inherit;
 }
 
+@keyframes aw-logo-glow {
+  0%, 100% { box-shadow: 0 4px 20px rgba(74,45,176,0.48), 0 0 0 1.5px rgba(255,255,255,0.16) inset; }
+  50%       { box-shadow: 0 4px 28px rgba(74,45,176,0.70), 0 0 12px rgba(214,166,74,0.35), 0 0 0 1.5px rgba(255,255,255,0.20) inset; }
+}
+
+/* Three-stop gradient title: indigo → violet → gold */
 .aw-header__title {
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  font-size: 20px;
-  color: var(--indigo);
-  line-height: 1.1;
-  /* Soft gradient text */
-  background: linear-gradient(135deg, #2e2278 0%, #6243c4 100%);
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  font-size: 22px;
+  line-height: 1.05;
+  background: linear-gradient(120deg, #2e2278 0%, #6243c4 55%, #c8920a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .aw-header__subtitle {
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
   margin-top: 1px;
+  letter-spacing: 0.3px;
   -webkit-text-fill-color: var(--text-muted);
 }
 
+/* Chips row */
 .aw-header__chips {
   display: flex;
   gap: 6px;
@@ -68,20 +78,23 @@
 .aw-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--card-border);
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(98, 67, 196, 0.20);
   color: var(--indigo);
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   font-size: 11.5px;
-  font-weight: 600;
-  box-shadow: var(--shadow-soft);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(74, 45, 176, 0.10);
   white-space: nowrap;
+  letter-spacing: 0.1px;
 }
 
+/* Gold date chip with subtle glow */
 .aw-chip--date {
-  background: linear-gradient(135deg, #fff8e8 0%, #fef3c4 100%);
-  border-color: rgba(214, 166, 74, 0.3);
-  color: #6e4f0e;
+  background: linear-gradient(135deg, #fff8e6 0%, #fef0c0 100%);
+  border-color: rgba(214, 166, 74, 0.40);
+  color: #5c3d08;
+  box-shadow: 0 2px 10px rgba(214, 166, 74, 0.22);
 }

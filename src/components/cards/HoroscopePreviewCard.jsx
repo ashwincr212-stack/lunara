@@ -101,52 +101,58 @@ function Styles() {
   return (
     <style>{`
       .aw-hpv__head {
-        display: flex; align-items: center; gap: 10px;
+        display: flex; align-items: center; gap: 11px;
       }
       .aw-hpv__glyph {
-        width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
-        background: linear-gradient(135deg, var(--violet) 0%, var(--indigo) 100%);
-        color: white; font-size: 22px; display: flex;
+        width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+        background: linear-gradient(135deg, #8b5cf6 0%, #4b2db0 100%);
+        color: white; font-size: 23px; display: flex;
         align-items: center; justify-content: center;
-        box-shadow: 0 4px 14px rgba(98,67,196,0.32);
+        box-shadow: 0 4px 18px rgba(98,67,196,0.42), 0 0 0 1px rgba(255,255,255,0.12) inset;
+        animation: hpv-glyph-glow 4s ease-in-out infinite;
+      }
+      @keyframes hpv-glyph-glow {
+        0%, 100% { box-shadow: 0 4px 16px rgba(98,67,196,0.38); }
+        50%       { box-shadow: 0 4px 24px rgba(98,67,196,0.60), 0 0 8px rgba(167,139,250,0.30); }
       }
       .aw-hpv__name {
-        font-weight: 800; color: var(--indigo); font-size: 16px;
+        font-weight: 900; color: var(--indigo); font-size: 16px;
         line-height: 1.1;
       }
-      .aw-hpv__sub { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+      .aw-hpv__sub { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-top: 1px; }
       .aw-hpv__score-pill {
         display: flex; align-items: baseline; gap: 2px;
-        background: rgba(255,255,255,0.85);
+        background: rgba(255,255,255,0.90);
         border: 1.5px solid;
-        border-radius: 10px;
-        padding: 3px 9px;
+        border-radius: 11px;
+        padding: 4px 10px;
+        box-shadow: 0 2px 8px rgba(74,45,176,0.10);
       }
       .aw-hpv__score-num {
-        font-weight: 800; font-size: 20px; line-height: 1;
+        font-weight: 900; font-size: 21px; line-height: 1;
       }
       .aw-hpv__score-lbl {
         font-size: 10px; color: var(--text-muted);
-        text-transform: uppercase; letter-spacing: 0.3px; font-weight: 600;
+        text-transform: uppercase; letter-spacing: 0.3px; font-weight: 700;
       }
       .aw-hpv__row {
         margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
       }
       .aw-hpv__color {
         display: inline-flex; align-items: center; gap: 6px;
-        background: rgba(255,255,255,0.75);
-        border: 1px solid var(--card-border);
-        padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+        background: rgba(255,255,255,0.82);
+        border: 1px solid rgba(98,67,196,0.18);
+        padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
         color: var(--indigo);
       }
       .aw-hpv__swatch {
         width: 11px; height: 11px; border-radius: 50%;
-        border: 1px solid rgba(0,0,0,0.08);
+        border: 1px solid rgba(0,0,0,0.10);
         flex-shrink: 0;
       }
       .aw-hpv__text {
         margin: 10px 0 0;
-        font-size: 13px; line-height: 1.5; color: var(--text-main);
+        font-size: 13px; line-height: 1.55; color: var(--text-main);
       }
     `}</style>
   );

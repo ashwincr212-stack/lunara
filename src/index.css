@@ -1,24 +1,26 @@
 /* src/index.css — global tokens + base */
 
 :root {
-  /* Cosmic bright Indian astrology palette */
-  --bg-main: #f7f3ff;            /* very light violet/cream */
-  --bg-deep: #efe7ff;            /* slightly deeper accent */
-  --bg-grad: linear-gradient(180deg, #fff7ec 0%, #f3e9ff 45%, #e8defc 100%);
+  /* Richer cosmic palette */
+  --bg-main: #ede6ff;
+  --bg-deep: #ddd3fc;
+  --bg-grad: linear-gradient(180deg, #fff3e6 0%, #e8dcff 38%, #d9ccfa 68%, #cfc1f5 100%);
 
-  --card-glass: rgba(255, 255, 255, 0.72);
-  --card-cream: #fffaf2;
-  --card-border: rgba(98, 67, 196, 0.12);
+  --card-glass: rgba(255, 255, 255, 0.80);
+  --card-cream: #fffaf4;
+  --card-border: rgba(98, 67, 196, 0.15);
 
-  --gold: #d6a64a;               /* sunrise gold */
+  --gold: #d6a64a;
   --gold-soft: #f4d98a;
+  --gold-deep: #b8872a;
   --violet: #7a4fd9;
   --violet-deep: #4b2db0;
-  --indigo: #2e2278;             /* royal indigo */
+  --violet-light: #9b72ef;
+  --indigo: #2e2278;
 
-  --text-main: #221a47;          /* readable indigo-black */
-  --text-muted: #6b6390;
-  --text-soft: #8a83ad;
+  --text-main: #1e1842;
+  --text-muted: #5f5788;
+  --text-soft: #8079a6;
 
   --success: #2f9e6b;
   --danger:  #c84d4d;
@@ -28,12 +30,15 @@
   --radius-md: 16px;
   --radius-sm: 12px;
 
-  --shadow-card: 0 6px 22px rgba(74, 45, 176, 0.10);
-  --shadow-soft: 0 2px 10px rgba(74, 45, 176, 0.08);
+  --shadow-card: 0 8px 32px rgba(74, 45, 176, 0.14), 0 2px 8px rgba(74, 45, 176, 0.07);
+  --shadow-soft: 0 3px 14px rgba(74, 45, 176, 0.10);
+  --shadow-gold: 0 4px 18px rgba(214, 166, 74, 0.28);
+
+  --glow-gold: 0 0 18px rgba(214, 166, 74, 0.55);
+  --glow-violet: 0 0 18px rgba(122, 79, 217, 0.45);
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-
   --nav-h: 68px;
 }
 

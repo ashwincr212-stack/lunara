@@ -146,7 +146,7 @@ export function findNextBestWindow(advanced) {
       const m = timeStringToMinutes(w.start);
       return m !== null && m >= now;
     });
-    return future || best[0];
+    return future || null;
   }
   // Fallback: scan day/night for next auspicious.
   const day = advanced.choghadiya?.day || [];
@@ -157,9 +157,7 @@ export function findNextBestWindow(advanced) {
     all.find((w) => {
       const m = timeStringToMinutes(w.start);
       return m !== null && m >= now;
-    }) ||
-    all[0] ||
-    null
+    }) || null
   );
 }
 
@@ -359,6 +357,15 @@ export function parseTimeRangeToMinutes(value) {
     }
   }
   return null;
+}
+
+// Progress ratio (0–1) of elapsed time within a timing range (startM/endM in minutes).
+export function getTimingProgress(startM, endM) {
+  const now = nowMinutes();
+  if (now < startM) return 0;
+  if (now >= endM) return 1;
+  const total = endM - startM;
+  return total <= 0 ? 0 : (now - startM) / total;
 }
 
 // "active" | "upcoming" | "over"

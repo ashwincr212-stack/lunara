@@ -33,7 +33,6 @@ export default function Home({ prefs, date, onNavigate }) {
 
   return (
     <div className="aw-home">
-      <div className="aw-home__bg" aria-hidden="true" />
       <Header
         title="Lunara"
         subtitle="by ACR MAX Studios"

@@ -10,6 +10,7 @@ export default function Splash({ onContinue }) {
         <div className="aw-splash__star aw-splash__star--2" />
         <div className="aw-splash__star aw-splash__star--3" />
         <div className="aw-splash__star aw-splash__star--4" />
+        <div className="aw-splash__star aw-splash__star--5" />
         <div className="aw-splash__mandala" />
       </div>
 
@@ -38,7 +39,7 @@ export default function Splash({ onContinue }) {
         </div>
 
         <div className="aw-splash__brand">
-          <div className="aw-splash__title">Astro World</div>
+          <div className="aw-splash__title">Lunara</div>
           <div className="aw-splash__by">by ACR MAX Studios</div>
         </div>
 

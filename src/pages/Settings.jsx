@@ -118,7 +118,7 @@ export default function Settings({ prefs, onPrefsChange, onResetOnboarding }) {
         <GlassCard variant="cream">
           <div className="aw-st__h3">About</div>
           <div className="aw-st__about">
-            <div className="aw-st__brand">Astro World</div>
+            <div className="aw-st__brand">Lunara</div>
             <div className="aw-st__by">by ACR MAX Studios</div>
             <div className="aw-st__about-text">
               Backend modules: Panchang · Horoscope · Kundli · Choghadiya

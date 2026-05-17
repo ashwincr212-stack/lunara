@@ -21,7 +21,7 @@ export default function Onboarding({ onDone }) {
     <div className="aw-onb">
       <div className="aw-onb__inner">
         <div className="aw-onb__header">
-          <div className="aw-onb__title">Welcome to Astro World</div>
+          <div className="aw-onb__title">Welcome to Lunara</div>
           <div className="aw-onb__sub">A few quick choices to personalize your cosmos</div>
         </div>
 
@@ -72,7 +72,7 @@ export default function Onboarding({ onDone }) {
         </section>
 
         <button className="aw-onb__cta" onClick={handleEnter}>
-          Enter Astro World
+          Enter Lunara
           <ChevronRight size={18} />
         </button>
       </div>

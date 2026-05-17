@@ -7,7 +7,7 @@
   display: flex; flex-direction: column; gap: 12px;
 }
 
-/* Section title with gradient marker */
+/* Section title with vivid gradient marker */
 .aw-gt__sec-title {
   display: flex; align-items: center; gap: 8px;
   font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px;
@@ -17,8 +17,9 @@
 .aw-gt__sec-title::before {
   content: "";
   display: inline-block;
-  width: 3px; height: 14px;
+  width: 4px; height: 16px;
   border-radius: 999px;
-  background: linear-gradient(to bottom, #d6a64a, #7a4fd9);
+  background: linear-gradient(to bottom, #f5c842, #22c55e, #7243d4);
+  box-shadow: 0 0 8px rgba(34,197,94,0.50);
   flex-shrink: 0;
 }

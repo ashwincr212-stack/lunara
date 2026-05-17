@@ -1,8 +1,6 @@
 /* src/pages/Home.css */
 
-.aw-home {
-  min-height: 100dvh;
-}
+.aw-home { min-height: 100dvh; }
 
 .aw-home__body {
   padding: 4px 14px 20px;

@@ -58,41 +58,51 @@ export default function PanchangQuickGrid({ panchang, festivals }) {
 
       <style>{`
         .aw-pqg {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 10px;
+          display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
         }
         .aw-ptile {
-          background: rgba(255,255,255,0.78);
-          border: 1px solid var(--card-border);
+          background: rgba(240,228,255,0.88);
+          border: 1px solid rgba(180,120,255,0.35);
           border-radius: 16px;
           padding: 13px 12px;
-          box-shadow: 0 3px 12px rgba(74,45,176,0.07);
-          backdrop-filter: blur(10px);
-          -webkit-backdrop-filter: blur(10px);
-          transition: transform 0.15s ease;
+          box-shadow:
+            0 6px 24px rgba(0,0,0,0.30),
+            0 2px 8px rgba(100,50,200,0.20),
+            inset 0 1px 0 rgba(255,255,255,0.15);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s ease;
+          position: relative; overflow: hidden;
         }
-        .aw-ptile:active { transform: scale(0.97); }
+        .aw-ptile::after {
+          content: "";
+          position: absolute; inset: 0; pointer-events: none;
+          background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 50%);
+          border-radius: inherit;
+        }
+        .aw-ptile:active { transform: scale(0.96); }
         .aw-ptile__icon {
-          width: 30px; height: 30px; border-radius: 9px;
+          width: 32px; height: 32px; border-radius: 10px;
           display: flex; align-items: center; justify-content: center;
           margin-bottom: 7px;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+          box-shadow: 0 3px 12px rgba(0,0,0,0.20);
+          position: relative; z-index: 1;
         }
         .aw-ptile__label {
           font-size: 10px; color: var(--text-muted);
           text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;
-          margin-bottom: 2px;
+          margin-bottom: 2px; position: relative; z-index: 1;
         }
         .aw-ptile__primary {
           font-size: 14px; font-weight: 800; color: var(--indigo);
           line-height: 1.2;
           overflow: hidden; text-overflow: ellipsis;
           display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+          position: relative; z-index: 1;
         }
         .aw-ptile__sec {
           font-size: 11px; color: var(--text-muted); margin-top: 2px;
-          font-weight: 500;
+          font-weight: 500; position: relative; z-index: 1;
         }
       `}</style>
     </div>

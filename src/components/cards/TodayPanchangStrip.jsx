@@ -179,92 +179,109 @@ export default function TodayPanchangStrip({ panchang, festivals }) {
       <SunCycleRow sunriseRaw={n.sunrise} sunsetRaw={n.sunset} />
 
       <style>{`
-        /* star speckle overlay */
+        /* Rich star speckle overlay */
         .ps-stars {
           position: absolute; inset: 0; pointer-events: none; z-index: 0; border-radius: inherit;
           background:
-            radial-gradient(1.2px 1.2px at 7%  14%, rgba(122,79,217,0.38) 0%, transparent 100%),
-            radial-gradient(1px   1px   at 75%  8%, rgba(214,166,74,0.40) 0%, transparent 100%),
-            radial-gradient(1.5px 1.5px at 92% 68%, rgba(122,79,217,0.28) 0%, transparent 100%),
-            radial-gradient(1px   1px   at 32% 85%, rgba(214,166,74,0.28) 0%, transparent 100%),
-            radial-gradient(1px   1px   at 55% 42%, rgba(122,79,217,0.18) 0%, transparent 100%),
-            radial-gradient(1.2px 1.2px at 18% 72%, rgba(214,166,74,0.20) 0%, transparent 100%);
-          animation: ps-stars-breathe 5s ease-in-out infinite;
+            radial-gradient(1.8px 1.8px at 7%  14%, rgba(155,114,239,0.55) 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 75%  8%, rgba(245,200,66,0.60) 0%, transparent 100%),
+            radial-gradient(2px   2px   at 92% 68%, rgba(155,114,239,0.45) 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 32% 85%, rgba(245,200,66,0.45) 0%, transparent 100%),
+            radial-gradient(1.2px 1.2px at 55% 42%, rgba(217,70,239,0.35) 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 18% 72%, rgba(245,200,66,0.35) 0%, transparent 100%),
+            radial-gradient(1px   1px   at 62% 20%, rgba(96,165,250,0.30) 0%, transparent 100%);
+          animation: ps-stars-breathe 4.5s ease-in-out infinite;
         }
         @keyframes ps-stars-breathe {
-          0%, 100% { opacity: 0.6; }
+          0%, 100% { opacity: 0.65; }
           50%       { opacity: 1; }
         }
 
         .ps-head, .ps-grid, .ps-sun-wrap { position: relative; z-index: 1; }
 
         .ps-head {
-          font-size: 13px; font-weight: 900; color: var(--indigo);
+          font-size: 13px; font-weight: 900;
+          background: linear-gradient(90deg, #2e2278 0%, #7243d4 60%, #d6a64a 100%);
+          -webkit-background-clip: text; background-clip: text;
+          -webkit-text-fill-color: transparent;
           margin-bottom: 11px; letter-spacing: 0.15px;
         }
 
         .ps-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 9px 14px;
-          margin-bottom: 13px;
+          display: grid; grid-template-columns: 1fr 1fr;
+          gap: 9px 14px; margin-bottom: 13px;
         }
 
         .ps-item { display: flex; align-items: flex-start; gap: 9px; }
 
-        /* icon capsule */
+        /* Icon capsule — bigger glow */
         .ps-icon {
-          width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+          width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
           display: flex; align-items: center; justify-content: center;
-          box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.20);
         }
 
-        /* Moon — deep purple, glow pulse */
+        /* Moon — bright violet, strong glow */
         .ps-icon--moon {
-          background: linear-gradient(135deg, #c4b5fd 0%, #7c3aed 100%);
-          animation: ps-moon-glow 3.8s ease-in-out infinite;
+          background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 50%, #6d28d9 100%);
+          animation: ps-moon-glow 3.5s ease-in-out infinite;
         }
         @keyframes ps-moon-glow {
-          0%, 100% { box-shadow: 0 2px 6px rgba(122,79,217,0.35); }
-          50%       { box-shadow: 0 2px 14px rgba(122,79,217,0.65), 0 0 6px rgba(167,139,250,0.40); }
+          0%, 100% { box-shadow: 0 3px 10px rgba(139,92,246,0.50); }
+          50%       { box-shadow: 0 3px 20px rgba(139,92,246,0.80), 0 0 12px rgba(196,160,255,0.55); }
         }
 
-        /* Star — rich gold, twinkle */
+        /* Star — bright gold, twinkle */
         .ps-icon--star {
-          background: linear-gradient(135deg, #fcd34d 0%, #d97706 100%);
-          box-shadow: 0 3px 8px rgba(217,119,6,0.35);
+          background: linear-gradient(135deg, #fde68a 0%, #f5c842 50%, #d97706 100%);
+          box-shadow: 0 3px 12px rgba(245,200,66,0.55);
+          animation: ps-star-shine 3s ease-in-out infinite;
+        }
+        @keyframes ps-star-shine {
+          0%, 100% { box-shadow: 0 3px 10px rgba(245,200,66,0.50); }
+          50%       { box-shadow: 0 3px 20px rgba(245,200,66,0.80), 0 0 10px rgba(255,230,80,0.50); }
         }
         .ps-icon--star svg {
-          animation: ps-star-twinkle 2.4s ease-in-out infinite;
+          animation: ps-star-twinkle 2.2s ease-in-out infinite;
           transform-origin: center;
         }
         @keyframes ps-star-twinkle {
           0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
-          50%       { opacity: 0.5; transform: scale(0.78) rotate(8deg); }
+          50%       { opacity: 0.55; transform: scale(0.80) rotate(10deg); }
         }
 
-        /* Festival — rich green, flame flicker */
+        /* Festival — vivid emerald, flame flicker */
         .ps-icon--festival {
-          background: linear-gradient(135deg, #6ee7b7 0%, #059669 100%);
-          box-shadow: 0 3px 8px rgba(5,150,105,0.30);
+          background: linear-gradient(135deg, #6ee7b7 0%, #10b981 50%, #059669 100%);
+          box-shadow: 0 3px 12px rgba(16,185,129,0.50);
+          animation: ps-festival-glow 3s ease-in-out infinite;
+        }
+        @keyframes ps-festival-glow {
+          0%, 100% { box-shadow: 0 3px 10px rgba(16,185,129,0.45); }
+          50%       { box-shadow: 0 3px 20px rgba(16,185,129,0.75), 0 0 10px rgba(52,211,153,0.45); }
         }
         .ps-icon--festival svg {
-          animation: ps-flame-flicker 1.8s ease-in-out infinite;
+          animation: ps-flame-flicker 1.6s ease-in-out infinite;
           transform-origin: bottom center;
         }
         @keyframes ps-flame-flicker {
           0%, 100% { transform: scaleX(1)   scaleY(1); }
-          33%       { transform: scaleX(0.88) scaleY(1.07); }
-          66%       { transform: scaleX(1.10) scaleY(0.95); }
+          33%       { transform: scaleX(0.85) scaleY(1.10); }
+          66%       { transform: scaleX(1.12) scaleY(0.93); }
         }
 
-        /* Karana — violet ring, slow orbit */
+        /* Karana — magenta/purple, slow orbit */
         .ps-icon--karana {
-          background: linear-gradient(135deg, #ddd6fe 0%, #8b5cf6 100%);
-          box-shadow: 0 3px 8px rgba(139,92,246,0.28);
+          background: linear-gradient(135deg, #f0abfc 0%, #d946ef 50%, #a21caf 100%);
+          box-shadow: 0 3px 12px rgba(217,70,239,0.50);
+          animation: ps-karana-glow 3.5s ease-in-out infinite;
+        }
+        @keyframes ps-karana-glow {
+          0%, 100% { box-shadow: 0 3px 10px rgba(217,70,239,0.45); }
+          50%       { box-shadow: 0 3px 20px rgba(217,70,239,0.75), 0 0 12px rgba(240,171,252,0.45); }
         }
         .ps-icon--karana svg {
-          animation: ps-orbit-spin 8s linear infinite;
+          animation: ps-orbit-spin 7s linear infinite;
           transform-origin: center;
         }
         @keyframes ps-orbit-spin {
@@ -272,7 +289,6 @@ export default function TodayPanchangStrip({ panchang, festivals }) {
           to   { transform: rotate(360deg); }
         }
 
-        /* text */
         .ps-text { min-width: 0; }
         .ps-label {
           font-size: 9px; text-transform: uppercase; letter-spacing: 0.6px;
@@ -288,12 +304,11 @@ export default function TodayPanchangStrip({ panchang, festivals }) {
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
-        /* ===== Sun cycle track ===== */
+        /* ===== Sun cycle — magical track ===== */
         .ps-sun-wrap {
-          border-top: 1px solid rgba(122,79,217,0.12);
+          border-top: 1px solid rgba(155,114,239,0.20);
           padding-top: 11px;
         }
-
         .ps-sun-header {
           display: flex; align-items: center; justify-content: space-between;
           margin-bottom: 7px;
@@ -302,56 +317,46 @@ export default function TodayPanchangStrip({ panchang, festivals }) {
           display: inline-flex; align-items: center; gap: 4px;
           font-size: 10px; font-weight: 700; letter-spacing: 0.1px;
         }
-        .ps-sun-time--rise { color: #b45309; }
-        .ps-sun-time--set  { color: #6d28d9; opacity: 0.85; }
+        .ps-sun-time--rise { color: #f97316; }
+        .ps-sun-time--set  { color: #8b5cf6; }
         .ps-sun-mid {
           font-size: 9.5px; font-weight: 800; color: var(--text-muted);
           text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.55;
         }
 
-        /* track */
         .ps-sun-track {
-          position: relative;
-          height: 22px;
-          display: flex;
-          align-items: center;
-          padding: 0 11px;
+          position: relative; height: 24px;
+          display: flex; align-items: center; padding: 0 11px;
         }
-
         .ps-sun-rail {
-          flex: 1;
-          height: 5px;
-          border-radius: 5px;
+          flex: 1; height: 6px; border-radius: 6px;
           background: linear-gradient(
             90deg,
-            #a78bfa 0%,
-            #f97316 20%,
-            #fbbf24 50%,
-            #f97316 80%,
-            #a78bfa 100%
+            #8b5cf6 0%, #a78bfa 8%,
+            #f97316 20%, #fbbf24 35%,
+            #f5c842 50%,
+            #fbbf24 65%, #f97316 80%,
+            #a78bfa 92%, #8b5cf6 100%
           );
-          opacity: 0.65;
+          opacity: 0.80;
+          box-shadow: 0 1px 8px rgba(245,200,66,0.30);
         }
-
         .ps-sun-orb {
-          position: absolute;
-          top: 50%;
+          position: absolute; top: 50%;
           transform: translate(-50%, -50%);
-          width: 22px; height: 22px;
-          border-radius: 50%;
-          background: radial-gradient(circle at 36% 34%, #fef9c3 0%, #fbbf24 38%, #f97316 72%, #ea580c 100%);
-          box-shadow: 0 0 0 3px rgba(251,191,36,0.30), 0 0 14px 5px rgba(249,115,22,0.50);
-          animation: ps-orb-glow 2.4s ease-in-out infinite;
-          z-index: 2;
-          pointer-events: none;
+          width: 24px; height: 24px; border-radius: 50%;
+          background: radial-gradient(circle at 36% 34%, #fef9c3 0%, #fbbf24 35%, #f97316 65%, #ea580c 100%);
+          box-shadow:
+            0 0 0 4px rgba(251,191,36,0.35),
+            0 0 18px 6px rgba(249,115,22,0.65),
+            0 0 30px 10px rgba(245,200,66,0.30);
+          animation: ps-orb-glow 2.2s ease-in-out infinite;
+          z-index: 2; pointer-events: none;
         }
-        .ps-sun-orb--dim {
-          opacity: 0.40;
-          filter: grayscale(0.5);
-        }
+        .ps-sun-orb--dim { opacity: 0.38; filter: grayscale(0.55); }
         @keyframes ps-orb-glow {
-          0%, 100% { box-shadow: 0 0 0 3px rgba(251,191,36,0.28), 0 0 12px 4px rgba(249,115,22,0.42); }
-          50%       { box-shadow: 0 0 0 5px rgba(251,191,36,0.42), 0 0 22px 8px rgba(249,115,22,0.62); }
+          0%, 100% { box-shadow: 0 0 0 3px rgba(251,191,36,0.30), 0 0 14px 5px rgba(249,115,22,0.55); }
+          50%       { box-shadow: 0 0 0 6px rgba(251,191,36,0.50), 0 0 26px 10px rgba(249,115,22,0.80), 0 0 40px 16px rgba(245,200,66,0.35); }
         }
       `}</style>
     </GlassCard>

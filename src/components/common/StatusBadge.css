@@ -15,34 +15,42 @@
 
 .aw-badge--sm { padding: 2px 8px; font-size: 10.5px; }
 
+/* Auspicious — gold burst */
 .aw-badge--auspicious {
-  background: linear-gradient(135deg, #fff5cc 0%, #f5d06a 100%);
-  color: #5c3d08;
-  border-color: rgba(214, 166, 74, 0.55);
-  box-shadow: 0 1px 6px rgba(214, 166, 74, 0.20);
+  background: linear-gradient(135deg, #fef08a 0%, #f5c842 60%, #f59e0b 100%);
+  color: #3d2000;
+  border-color: rgba(245,200,66,0.70);
+  box-shadow: 0 2px 10px rgba(245,200,66,0.50), 0 0 16px rgba(245,200,66,0.25);
 }
 
+/* Good — cosmic blue */
 .aw-badge--good {
-  background: linear-gradient(135deg, #e8f0ff 0%, #cddcff 100%);
-  color: #1e3a8a;
-  border-color: rgba(59, 100, 220, 0.30);
+  background: linear-gradient(135deg, #bfdbfe 0%, #60a5fa 60%, #3b82f6 100%);
+  color: #0c2060;
+  border-color: rgba(59,130,246,0.55);
+  box-shadow: 0 2px 8px rgba(59,130,246,0.40);
 }
 
+/* Avoid — vivid red */
 .aw-badge--avoid {
-  background: linear-gradient(135deg, #ffe2e2 0%, #ffc5c5 100%);
-  color: #8b1a1a;
-  border-color: rgba(200, 77, 77, 0.40);
+  background: linear-gradient(135deg, #fecaca 0%, #f87171 60%, #ef4444 100%);
+  color: #450a0a;
+  border-color: rgba(239,68,68,0.65);
+  box-shadow: 0 2px 8px rgba(239,68,68,0.40);
 }
 
+/* Neutral — electric purple */
 .aw-badge--neutral {
-  background: linear-gradient(135deg, #efeaff 0%, #ddd3ff 100%);
-  color: var(--violet-deep);
-  border-color: rgba(98, 67, 196, 0.25);
+  background: linear-gradient(135deg, #e9d5ff 0%, #c084fc 60%, #a855f7 100%);
+  color: #2d0060;
+  border-color: rgba(168,85,247,0.55);
+  box-shadow: 0 2px 8px rgba(168,85,247,0.38);
 }
 
+/* Gold — premium */
 .aw-badge--gold {
-  background: linear-gradient(135deg, #f7e3ad 0%, #d6a64a 100%);
-  color: #3d2800;
-  border-color: rgba(214, 166, 74, 0.65);
-  box-shadow: 0 1px 8px rgba(214, 166, 74, 0.25);
+  background: linear-gradient(135deg, #fde68a 0%, #f5c842 50%, #d97706 100%);
+  color: #3d2000;
+  border-color: rgba(245,200,66,0.80);
+  box-shadow: 0 2px 12px rgba(245,200,66,0.55), 0 0 20px rgba(245,200,66,0.25);
 }

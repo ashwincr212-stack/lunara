@@ -67,14 +67,29 @@ export default function TimingListCard({
           padding: 2px 9px; border-radius: 999px;
           min-width: 22px; text-align: center;
         }
-        .aw-tlist__count--violet { background: #efeaff; color: var(--violet-deep); border: 1px solid rgba(98,67,196,0.22); }
-        .aw-tlist__count--gold   { background: #fff0bb; color: #5c3d08; border: 1px solid rgba(214,166,74,0.35); }
-        .aw-tlist__count--red    { background: #ffe4e4; color: #8b1a1a; border: 1px solid rgba(200,77,77,0.30); }
+        .aw-tlist__count--violet {
+          background: linear-gradient(135deg, #c084fc, #9b72ef);
+          color: white;
+          border: 1px solid rgba(192,132,252,0.50);
+          box-shadow: 0 1px 6px rgba(155,114,239,0.40);
+        }
+        .aw-tlist__count--gold {
+          background: linear-gradient(135deg, #fde68a, #f5c842);
+          color: #3d2000;
+          border: 1px solid rgba(245,200,66,0.60);
+          box-shadow: 0 1px 6px rgba(245,200,66,0.40);
+        }
+        .aw-tlist__count--red {
+          background: linear-gradient(135deg, #fca5a5, #ef4444);
+          color: white;
+          border: 1px solid rgba(239,68,68,0.50);
+          box-shadow: 0 1px 6px rgba(239,68,68,0.40);
+        }
 
         .aw-tlist__viewall {
           display: inline-flex; align-items: center; gap: 2px;
           font-size: 11px; font-weight: 700; color: var(--violet-deep);
-          opacity: 0.80;
+          opacity: 0.85;
         }
 
         .aw-tlist__empty {
@@ -85,38 +100,51 @@ export default function TimingListCard({
           display: flex; flex-direction: column; gap: 7px;
         }
 
-        /* Row with colored left accent border via pseudo-element */
+        /* Vivid color-coded rows */
         .aw-tlist__item {
           display: flex; justify-content: space-between; align-items: center;
           gap: 10px; padding: 10px 12px 10px 15px;
-          background: rgba(255,255,255,0.78);
           border: 1px solid var(--card-border);
           border-radius: 13px;
-          position: relative;
-          overflow: hidden;
-          transition: transform 0.12s ease;
+          position: relative; overflow: hidden;
+          transition: transform 0.14s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.14s ease;
         }
-        .aw-tlist__item:active { transform: scale(0.98); }
+        .aw-tlist__item:active { transform: scale(0.97); }
 
-        /* gradient left accent bar */
+        /* Good items — emerald tint */
+        .aw-tlist__item--good {
+          background: linear-gradient(135deg, rgba(240,253,244,0.95) 0%, rgba(220,252,231,0.90) 100%);
+          border-color: rgba(34,197,94,0.30);
+          box-shadow: 0 2px 10px rgba(34,197,94,0.12);
+        }
+        /* Avoid items — amber-red tint */
+        .aw-tlist__item--avoid {
+          background: linear-gradient(135deg, rgba(255,247,237,0.95) 0%, rgba(254,226,206,0.90) 100%);
+          border-color: rgba(249,115,22,0.32);
+          box-shadow: 0 2px 10px rgba(249,115,22,0.12);
+        }
+
+        /* Gradient left sidebar */
         .aw-tlist__item::before {
           content: "";
-          position: absolute;
-          left: 0; top: 0; bottom: 0;
-          width: 4px;
-          border-radius: 13px 0 0 13px;
+          position: absolute; left: 0; top: 0; bottom: 0;
+          width: 5px; border-radius: 13px 0 0 13px;
         }
         .aw-tlist-wrap--gold .aw-tlist__item--good::before {
-          background: linear-gradient(to bottom, #d6a64a, #7a4fd9);
+          background: linear-gradient(to bottom, #f5c842, #22c55e);
+          box-shadow: 2px 0 8px rgba(34,197,94,0.35);
         }
         .aw-tlist-wrap--gold .aw-tlist__item--avoid::before {
           background: linear-gradient(to bottom, #ef4444, #f97316);
+          box-shadow: 2px 0 8px rgba(249,115,22,0.35);
         }
         .aw-tlist-wrap--red .aw-tlist__item::before {
           background: linear-gradient(to bottom, #ef4444, #f97316);
+          box-shadow: 2px 0 8px rgba(239,68,68,0.35);
         }
         .aw-tlist-wrap--violet .aw-tlist__item::before {
-          background: linear-gradient(to bottom, #7a4fd9, #4b2db0);
+          background: linear-gradient(to bottom, #c084fc, #7b5ea7);
+          box-shadow: 2px 0 8px rgba(155,114,239,0.35);
         }
 
         .aw-tlist__muhurat {

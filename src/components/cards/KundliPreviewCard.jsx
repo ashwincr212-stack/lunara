@@ -62,29 +62,39 @@ function Styles() {
   return (
     <style>{`
       .aw-kpv__icon {
-        width: 40px; height: 40px; border-radius: 12px;
-        background: linear-gradient(135deg, #fde68a 0%, #d97706 100%);
+        width: 42px; height: 42px; border-radius: 13px;
+        background: linear-gradient(135deg, #fde68a 0%, #f5c842 50%, #d97706 100%);
         color: #3d2200;
         display: flex; align-items: center; justify-content: center;
-        box-shadow: 0 3px 12px rgba(217,119,6,0.32);
+        box-shadow:
+          0 5px 18px rgba(245,200,66,0.60),
+          0 0 0 1px rgba(255,255,255,0.18) inset,
+          0 0 24px rgba(245,200,66,0.30);
         flex-shrink: 0;
+        animation: kpv-icon-glow 3.5s ease-in-out infinite;
+      }
+      @keyframes kpv-icon-glow {
+        0%, 100% { box-shadow: 0 4px 14px rgba(245,200,66,0.55); }
+        50%       { box-shadow: 0 5px 24px rgba(245,200,66,0.80), 0 0 16px rgba(249,115,22,0.40); }
       }
       .aw-kpv__grid {
         display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
       }
       .aw-kpv__item {
-        background: rgba(255,255,255,0.72);
-        border: 1px solid rgba(98,67,196,0.14);
+        background: rgba(240,228,255,0.90);
+        border: 1px solid rgba(180,120,255,0.32);
         padding: 9px 11px; border-radius: 13px;
         position: relative; overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+        transition: transform 0.14s ease;
       }
+      .aw-kpv__item:active { transform: scale(0.97); }
       .aw-kpv__item::before {
         content: "";
-        position: absolute;
-        left: 0; top: 0; bottom: 0;
-        width: 3px;
-        border-radius: 13px 0 0 13px;
-        background: linear-gradient(to bottom, #d6a64a, #7a4fd9);
+        position: absolute; left: 0; top: 0; bottom: 0;
+        width: 4px; border-radius: 13px 0 0 13px;
+        background: linear-gradient(to bottom, #f5c842, #d946ef, #7243d4);
+        box-shadow: 2px 0 8px rgba(155,114,239,0.30);
       }
       .aw-kpv__lbl {
         font-size: 9.5px; color: var(--text-muted);

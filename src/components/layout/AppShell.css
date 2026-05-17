@@ -31,27 +31,32 @@
   overflow: hidden;
 }
 
-/* Star speckle texture overlay */
+/* Dense star field */
 .aw-shell__bg::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(1.8px 1.8px at 8%  12%, rgba(214,166,74,0.60) 0%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 85% 8%,  rgba(122,79,217,0.55) 0%, transparent 100%),
-    radial-gradient(2px   2px   at 50% 3%,  rgba(214,166,74,0.50) 0%, transparent 100%),
-    radial-gradient(1px   1px   at 22% 28%, rgba(122,79,217,0.35) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 92% 55%, rgba(214,166,74,0.40) 0%, transparent 100%),
-    radial-gradient(1px   1px   at 5%  50%, rgba(122,79,217,0.32) 0%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 65% 72%, rgba(214,166,74,0.28) 0%, transparent 100%),
-    radial-gradient(1px   1px   at 35% 85%, rgba(122,79,217,0.25) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 78% 90%, rgba(214,166,74,0.22) 0%, transparent 100%),
-    radial-gradient(1px   1px   at 14% 68%, rgba(122,79,217,0.22) 0%, transparent 100%);
-  animation: aw-stars-pulse 6s ease-in-out infinite;
+    radial-gradient(2.5px 2.5px at 8%  12%, rgba(245,200,66,0.90) 0%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 85% 8%,  rgba(196,160,255,0.85) 0%, transparent 100%),
+    radial-gradient(3px   3px   at 50% 3%,  rgba(245,200,66,0.80) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 22% 28%, rgba(217,70,239,0.70) 0%, transparent 100%),
+    radial-gradient(2px   2px   at 92% 55%, rgba(245,200,66,0.75) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 5%  50%, rgba(196,160,255,0.65) 0%, transparent 100%),
+    radial-gradient(2px   2px   at 65% 72%, rgba(96,165,250,0.60) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 35% 85%, rgba(217,70,239,0.55) 0%, transparent 100%),
+    radial-gradient(2px   2px   at 78% 90%, rgba(245,200,66,0.50) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 14% 68%, rgba(196,160,255,0.50) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 42% 45%, rgba(245,200,66,0.40) 0%, transparent 100%),
+    radial-gradient(1px   1px   at 68% 22%, rgba(217,70,239,0.45) 0%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 30% 60%, rgba(96,165,250,0.40) 0%, transparent 100%),
+    radial-gradient(1px   1px   at 88% 38%, rgba(245,200,66,0.38) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 18% 95%, rgba(196,160,255,0.38) 0%, transparent 100%);
+  animation: aw-stars-pulse 5s ease-in-out infinite;
   z-index: 0;
 }
 
-/* Subtle shimmer sweep */
+/* Aurora shimmer sweep */
 .aw-shell__bg::after {
   content: "";
   position: absolute;
@@ -59,83 +64,138 @@
   background: linear-gradient(
     105deg,
     transparent 0%,
-    rgba(255,255,255,0.03) 40%,
-    rgba(214,166,74,0.04) 50%,
-    rgba(255,255,255,0.03) 60%,
+    rgba(217,70,239,0.06) 30%,
+    rgba(245,200,66,0.08) 50%,
+    rgba(96,165,250,0.06) 70%,
     transparent 100%
   );
-  background-size: 200% 100%;
-  animation: aw-shimmer 12s linear infinite;
+  background-size: 250% 100%;
+  animation: aw-shimmer 10s linear infinite;
   z-index: 0;
 }
 
 @keyframes aw-stars-pulse {
-  0%, 100% { opacity: 0.55; }
+  0%, 100% { opacity: 0.65; }
   50%       { opacity: 1; }
 }
 
 @keyframes aw-shimmer {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0%   { background-position: 250% 0; }
+  100% { background-position: -250% 0; }
 }
 
-/* ===== Background orbs ===== */
+/* ===== Background orbs — bigger, more colorful ===== */
 .aw-shell__orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(55px);
+  filter: blur(60px);
 }
 
-/* Gold orb — top-right, slow drift */
+/* Gold orb — top-right */
 .aw-shell__orb--gold {
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(247,217,122,0.72) 0%, transparent 70%);
-  top: -80px; right: -70px;
-  opacity: 0.65;
+  width: 340px; height: 340px;
+  background: radial-gradient(circle, rgba(255,185,30,0.85) 0%, rgba(245,140,0,0.50) 45%, transparent 70%);
+  top: -90px; right: -80px;
+  opacity: 0.72;
   animation: aw-orb-gold 14s ease-in-out infinite;
 }
 @keyframes aw-orb-gold {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  50%       { transform: translate(16px, 20px) scale(1.06); }
+  50%       { transform: translate(20px, 26px) scale(1.08); }
 }
 
-/* Violet orb — mid-left, slower drift */
+/* Violet orb — mid-left */
 .aw-shell__orb--violet {
-  width: 380px; height: 380px;
-  background: radial-gradient(circle, rgba(197,168,255,0.60) 0%, transparent 70%);
-  top: 28%; left: -130px;
-  opacity: 0.60;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(160,100,255,0.75) 0%, rgba(100,50,200,0.45) 50%, transparent 70%);
+  top: 25%; left: -150px;
+  opacity: 0.70;
   animation: aw-orb-violet 18s ease-in-out infinite;
 }
 @keyframes aw-orb-violet {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  50%       { transform: translate(-14px, 22px) scale(1.04); }
+  50%       { transform: translate(-18px, 28px) scale(1.06); }
 }
 
-/* Indigo orb — bottom-right, counter-drift */
+/* Indigo orb — bottom-right */
 .aw-shell__orb--indigo {
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(122,79,217,0.55) 0%, transparent 70%);
-  bottom: -70px; right: -50px;
-  opacity: 0.50;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(99,60,230,0.70) 0%, rgba(60,20,160,0.40) 50%, transparent 70%);
+  bottom: -80px; right: -60px;
+  opacity: 0.60;
   animation: aw-orb-indigo 16s ease-in-out infinite;
 }
 @keyframes aw-orb-indigo {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  50%       { transform: translate(12px, -16px) scale(1.05); }
+  50%       { transform: translate(14px, -20px) scale(1.07); }
+}
+
+/* Magenta orb — center */
+.aw-shell__orb--magenta {
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(217,70,239,0.55) 0%, rgba(160,40,180,0.30) 50%, transparent 70%);
+  top: 55%; left: 20%;
+  opacity: 0.55;
+  animation: aw-orb-magenta 20s ease-in-out infinite;
+}
+@keyframes aw-orb-magenta {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(16px, -14px) scale(1.05); }
+  66%       { transform: translate(-10px, 20px) scale(0.96); }
+}
+
+/* Saffron/orange orb — bottom-left */
+.aw-shell__orb--saffron {
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(249,115,22,0.50) 0%, rgba(234,88,12,0.28) 50%, transparent 70%);
+  bottom: 15%; left: -60px;
+  opacity: 0.50;
+  animation: aw-orb-saffron 22s ease-in-out infinite;
+}
+@keyframes aw-orb-saffron {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(12px, -18px) scale(1.04); }
+}
+
+/* ===== Aurora wave ===== */
+.aw-shell__aurora {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(160,80,255,0.18) 0%,
+    rgba(217,70,239,0.12) 20%,
+    rgba(245,200,66,0.08) 40%,
+    transparent 100%
+  );
+  animation: aw-aurora-wave 12s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes aw-aurora-wave {
+  0%, 100% { opacity: 0.6; transform: scaleX(1) translateY(0); }
+  33%       { opacity: 1;   transform: scaleX(1.04) translateY(-8px); }
+  66%       { opacity: 0.7; transform: scaleX(0.97) translateY(6px); }
 }
 
 /* ===== Desktop frame ===== */
 @media (min-width: 500px) {
   .aw-shell {
     margin: 0 auto;
-    box-shadow: 0 0 80px rgba(74, 45, 176, 0.20), 0 0 0 1px rgba(98,67,196,0.12);
+    box-shadow:
+      0 0 0 1px rgba(160,100,255,0.25),
+      0 0 100px rgba(100,40,220,0.30),
+      0 0 200px rgba(100,40,220,0.15);
   }
 }
 
 /* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   .aw-shell__orb,
+  .aw-shell__aurora,
   .aw-shell__bg::before,
   .aw-shell__bg::after { animation: none; }
 }

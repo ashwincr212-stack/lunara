@@ -9,14 +9,17 @@
   max-width: 430px;
   height: calc(var(--nav-h) + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
-  background: rgba(243, 238, 255, 0.92);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border-top: 1px solid rgba(214, 166, 74, 0.22);
+  background: rgba(8, 3, 28, 0.92);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border-top: 1px solid rgba(180, 100, 255, 0.40);
   display: flex;
   align-items: stretch;
   z-index: 50;
-  box-shadow: 0 -6px 24px rgba(74, 45, 176, 0.10);
+  box-shadow:
+    0 -8px 32px rgba(100, 40, 220, 0.35),
+    0 -2px 8px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(200, 160, 255, 0.12);
 }
 
 .aw-bnav__tab {
@@ -28,7 +31,7 @@
   gap: 3px;
   font-size: 10.5px;
   font-weight: 600;
-  color: var(--text-muted);
+  color: rgba(160, 130, 255, 0.60);
   padding: 4px 2px;
   position: relative;
   transition: color 0.18s ease;
@@ -36,45 +39,46 @@
 }
 
 .aw-bnav__tab svg {
-  transition: transform 0.18s ease, opacity 0.18s ease;
-  opacity: 0.50;
+  transition: transform 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
+  opacity: 0.45;
 }
 
 .aw-bnav__tab.is-active {
-  color: var(--violet-deep);
+  color: rgba(240, 220, 255, 0.95);
 }
 
 .aw-bnav__tab.is-active svg {
-  transform: translateY(-1px) scale(1.08);
+  transform: translateY(-2px) scale(1.12);
   opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(196,160,255,0.80));
 }
 
-/* Pulsing gold dot active indicator */
+/* Gold–violet pulsing dot */
 .aw-bnav__tab.is-active::after {
   content: "";
   position: absolute;
   bottom: 6px;
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 8px rgba(214, 166, 74, 0.85);
-  animation: aw-nav-dot-pulse 2.2s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(245,200,66,1.0), 0 0 20px rgba(245,200,66,0.50);
+  animation: aw-nav-dot-pulse 2s ease-in-out infinite;
 }
 
 @keyframes aw-nav-dot-pulse {
-  0%, 100% { box-shadow: 0 0 6px rgba(214,166,74,0.7); }
-  50%       { box-shadow: 0 0 12px rgba(214,166,74,1.0), 0 0 20px rgba(214,166,74,0.4); }
+  0%, 100% { box-shadow: 0 0 8px rgba(245,200,66,0.85), 0 0 16px rgba(245,200,66,0.40); }
+  50%       { box-shadow: 0 0 16px rgba(245,200,66,1.0), 0 0 28px rgba(245,200,66,0.65), 0 0 40px rgba(217,70,239,0.25); }
 }
 
-/* Gold-to-violet top bar */
+/* Gold-to-violet top accent bar */
 .aw-bnav__tab.is-active::before {
   content: "";
   position: absolute;
   top: 0;
-  width: 36px;
+  width: 40px;
   height: 3px;
-  border-radius: 0 0 4px 4px;
-  background: linear-gradient(90deg, var(--gold), var(--violet-light));
-  box-shadow: 0 1px 8px rgba(214, 166, 74, 0.55);
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, #f5c842, #c084fc, #d946ef);
+  box-shadow: 0 2px 12px rgba(245,200,66,0.70), 0 0 20px rgba(217,70,239,0.40);
 }

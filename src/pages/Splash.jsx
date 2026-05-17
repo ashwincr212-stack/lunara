@@ -11,6 +11,7 @@ export default function Splash({ onContinue }) {
         <div className="aw-splash__star aw-splash__star--3" />
         <div className="aw-splash__star aw-splash__star--4" />
         <div className="aw-splash__star aw-splash__star--5" />
+        <div className="aw-splash__star aw-splash__star--6" />
         <div className="aw-splash__mandala" />
       </div>
 
